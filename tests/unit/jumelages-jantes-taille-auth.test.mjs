@@ -86,7 +86,7 @@ test('le retour conserve les quatre types autorisés et encode TGD+', () => {
 });
 
 test('les sources historiques et TGD sont centralisées sans URL construite depuis la query', () => {
-    for (const gid of ['1732806915', '1287684735', '1649910681', '801659039']) {
+    for (const gid of ['641852443', '1568084544', '900483065', '1097273001']) {
         assert.ok(catalogSource.includes(`gid=${gid}&single=true&output=csv`));
     }
     assert.ok(source.includes("from './js/jumelages-catalog.js'"));

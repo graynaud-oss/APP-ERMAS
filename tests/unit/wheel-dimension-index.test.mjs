@@ -93,7 +93,7 @@ test('les deux pages chargent une seule fois le catalogue Roues étroites après
         assert.ok(source.includes('Voir Roues étroites'));
         assert.ok(source.includes('Non disponible'));
     }
-    assert.match(NARROW_WHEELS_CSV_URL, /gid=21297594/);
+    assert.match(NARROW_WHEELS_CSV_URL, /gid=1649656099/);
 });
 
 test('le CTA Roues étroites ne dépend pas du switch Prix NET', () => {

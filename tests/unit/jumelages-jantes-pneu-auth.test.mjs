@@ -78,7 +78,7 @@ test('le retour conserve les quatre types et encode TGD+', () => {
 });
 
 test('les sources CSV sont centralisées et le chargement parallèle reste protégé', () => {
-    for (const gid of ['139891043', '1732806915', '1287684735', '1649910681', '801659039']) {
+    for (const gid of ['1771562995', '641852443', '1568084544', '900483065', '1097273001']) {
         assert.ok(catalogSource.includes(`gid=${gid}&single=true&output=csv`));
     }
     assert.match(source, /Promise\.all\(\[\s*fetch\(JUMELAGES_TIRE_CSV_URL\),\s*fetch\(getJumelagesCatalogUrl\(gammeType\)\)\s*\]\)/);

@@ -274,7 +274,7 @@ test('les pages utilisent Auth, logout, prix NET et les deux éclatés locaux', 
     assert.match(evoPage + page360, /data-global-logout/);
     assert.match(evoPage, /assets\/jumelages\/evo-pieces\.png/);
     assert.match(page360, /assets\/jumelages\/360-pieces\.png/);
-    assert.equal(JUMELAGES_PARTS_CSV_URL.includes('gid=350997467'), true);
+    assert.equal(JUMELAGES_PARTS_CSV_URL.includes('gid=290866520'), true);
     assert.deepEqual(PARTS_CATALOG_GAMMES, ['EVO', '360']);
 });
 

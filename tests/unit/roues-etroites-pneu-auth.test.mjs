@@ -60,8 +60,8 @@ test('le retour utilise toujours la destination explicite du menu Roues étroite
 test('sources, parallélisme, parsers et colonnes restent inchangés', () => {
     const urls = source.match(/https:\/\/docs\.google\.com\/spreadsheets\/[^']+output=csv/g) || [];
     assert.equal(urls.length, 2);
-    assert.ok(source.includes('gid=139891043&single=true&output=csv'));
-    assert.ok(source.includes('gid=21297594&single=true&output=csv'));
+    assert.ok(source.includes('gid=1771562995&single=true&output=csv'));
+    assert.ok(source.includes('gid=1649656099&single=true&output=csv'));
     assert.match(source, /Promise\.all\(\[\s*fetch\(PNEU_CSV_URL\),\s*fetch\(TARIFS_CSV_URL\)\s*\]\)/);
     for (const fragment of [
         'function parseCSVLine(line)', 'function parseTarifsCSV(text)', 'function parsePneuCSV(text)',

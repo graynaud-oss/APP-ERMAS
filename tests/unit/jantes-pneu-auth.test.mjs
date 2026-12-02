@@ -86,8 +86,8 @@ test('le retour utilise toujours la destination explicite du menu Jantes', () =>
 test('les deux sources et leur chargement parallèle restent inchangés', () => {
     const csvUrls = source.match(/https:\/\/docs\.google\.com\/spreadsheets\/[^']+output=csv/g) || [];
     assert.equal(csvUrls.length, 2);
-    assert.ok(source.includes('gid=139891043&single=true&output=csv'));
-    assert.ok(source.includes('gid=1966421754&single=true&output=csv'));
+    assert.ok(source.includes('gid=1771562995&single=true&output=csv'));
+    assert.ok(source.includes('gid=1929888487&single=true&output=csv'));
     assert.match(source, /Promise\.all\(\[\s*fetch\(PNEU_CSV_URL\),\s*fetch\(TARIFS_CSV_URL\)\s*\]\)/);
 });
 

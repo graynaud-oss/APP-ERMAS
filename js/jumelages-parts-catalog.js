@@ -1,4 +1,4 @@
-export const JUMELAGES_PARTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTWjGoPLparHgevFFnvi4cOqQk-q12ZqXSJzZEOWQDr7p-5DRPE4zTuWKXPQQh9m4eZRVHql-B8tf1F/pub?gid=350997467&single=true&output=csv';
+export const JUMELAGES_PARTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTWjGoPLparHgevFFnvi4cOqQk-q12ZqXSJzZEOWQDr7p-5DRPE4zTuWKXPQQh9m4eZRVHql-B8tf1F/pub?gid=290866520&single=true&output=csv';
 
 export const PARTS_CATALOG_GAMMES = Object.freeze(['EVO', '360']);
 export const PARTS_CATALOG_COLUMNS = Object.freeze([

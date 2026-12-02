@@ -62,7 +62,7 @@ test('le retour utilise toujours la destination explicite du menu Roues étroite
 test('source, parser, champs, filtres et tri restent présents', () => {
     const urls = source.match(/https:\/\/docs\.google\.com\/spreadsheets\/[^']+output=csv/g) || [];
     assert.equal(urls.length, 1);
-    assert.ok(source.includes('gid=21297594&single=true&output=csv'));
+    assert.ok(source.includes('gid=1649656099&single=true&output=csv'));
     for (const fragment of [
         'function parseCSV(text)', "const lines = text.split('\\n')", "let inQuotes = false",
         "char === ',' && !inQuotes", 'largeurJante: cols[0]', 'diametre:     cols[1]',

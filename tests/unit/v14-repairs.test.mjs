@@ -194,7 +194,7 @@ test('V14 n’ajoute ni Supabase métier ni stockage distinct', () => {
 });
 
 test('la source tarifaire est exclusivement le CSV Google Sheets publié', () => {
-    assert.equal(REPAIRS_CSV_URL, 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTWjGoPLparHgevFFnvi4cOqQk-q12ZqXSJzZEOWQDr7p-5DRPE4zTuWKXPQQh9m4eZRVHql-B8tf1F/pub?gid=846887838&single=true&output=csv');
+    assert.equal(REPAIRS_CSV_URL, 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTWjGoPLparHgevFFnvi4cOqQk-q12ZqXSJzZEOWQDr7p-5DRPE4zTuWKXPQQh9m4eZRVHql-B8tf1F/pub?gid=1320227663&single=true&output=csv');
     assert.ok(catalog.includes("fetchImpl(REPAIRS_CSV_URL, { cache: 'no-store' })"));
     assert.ok(page.includes('await loadRepairsCatalog()'));
     assert.doesNotMatch(catalog, /\[270,\s*294|\[454,\s*516|\[577,\s*612/);

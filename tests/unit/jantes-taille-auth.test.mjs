@@ -133,7 +133,7 @@ test('le rendu emploie exclusivement Prix BRUT et Prix NET sans taux visible', (
 test('le basculeur ne modifie ni les formules ni les sources tarifaires', () => {
     assert.ok(source.includes('const finalVF = userRemise > 0 ? baseVF * (1 - userRemise / 100) : baseVF;'));
     assert.ok(source.includes('const finalVV = userRemise > 0 ? baseVV * (1 - userRemise / 100) : baseVV;'));
-    assert.ok(source.includes('gid=1966421754&single=true&output=csv'));
+    assert.ok(source.includes('gid=1929888487&single=true&output=csv'));
     assert.doesNotMatch(source, /history\.back|window\.history\.back|document\.referrer/);
 });
 

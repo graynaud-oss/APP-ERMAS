@@ -36,9 +36,9 @@ test('TGD+ est encodé et décodé sans transformer + en espace', () => {
 });
 
 test('le mapping CSV TGD et TGD+ est fermé et non inversé', () => {
-    assert.match(getJumelagesCatalogUrl('TGD'), /gid=1649910681/);
-    assert.match(getJumelagesCatalogUrl('TGD+'), /gid=801659039/);
-    assert.match(JUMELAGES_TIRE_CSV_URL, /gid=139891043/);
+    assert.match(getJumelagesCatalogUrl('TGD'), /gid=900483065/);
+    assert.match(getJumelagesCatalogUrl('TGD+'), /gid=1097273001/);
+    assert.match(JUMELAGES_TIRE_CSV_URL, /gid=1771562995/);
     assert.equal(getJumelagesCatalogUrl('ABC'), null);
 });
 

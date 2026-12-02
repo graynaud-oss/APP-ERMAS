@@ -113,8 +113,8 @@ test('les cinq cas de référence appliquent la formule corrigée', () => {
 test('EVO et 360 appliquent la même formule et ne diffèrent que par leur source CSV', () => {
     const requiredCase = cases.find(({ nom }) => nom === 'cas métier obligatoire EVO et 360');
     assert.equal(calculateCurrentResult(requiredCase), 3872);
-    assert.match(source, /'EVO': 'https:\/\/docs\.google\.com\/spreadsheets\/[^']+gid=1732806915[^']+'/);
-    assert.match(source, /'360': 'https:\/\/docs\.google\.com\/spreadsheets\/[^']+gid=1287684735[^']+'/);
+    assert.match(source, /'EVO': 'https:\/\/docs\.google\.com\/spreadsheets\/[^']+gid=641852443[^']+'/);
+    assert.match(source, /'360': 'https:\/\/docs\.google\.com\/spreadsheets\/[^']+gid=1568084544[^']+'/);
     assert.equal(source.match(/const resultat = voie/g)?.length, 1);
 });
 
