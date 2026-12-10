@@ -12,6 +12,7 @@ const index = await readFile(path.join(root, 'index.html'), 'utf8');
 
 const protectedPages = [
     'calcul-hors-tout.html', 'calcul-voie.html', 'contact.html', 'documents.html', 'installer.html',
+    'elargisseurs.html', 'elargisseurs-produit.html',
     'jantes-pneu.html', 'jantes-taille.html', 'jantes.html', 'jumelages-choix.html',
     'jumelages-information.html', 'jumelages-jantes-pneu.html', 'jumelages-jantes-taille.html',
     'jumelages-pieces-360.html', 'jumelages-pieces-evo.html', 'jumelages.html', 'manipro.html',

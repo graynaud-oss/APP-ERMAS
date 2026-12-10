@@ -1080,7 +1080,9 @@ html:has(dialog[open]) {
 
 .repair-services-section[hidden],
 .repair-service-media[hidden],
-#repair-service-result[hidden] {
+#repair-service-result[hidden],
+#elargisseur-result[hidden],
+.elargisseur-fixed-characteristics[hidden] {
     display: none;
 }
 
@@ -2173,6 +2175,35 @@ html:has(dialog[open]) {
 .manipro-price-card h2 { margin:0 0 12px; color:var(--ermas-blue); font-size:.85rem; }
 .nav-card__icon--image img { width:100%; height:100%; object-fit:contain; }
 .nav-card__product-media { width:100%; height:116px; border:0; background:transparent; }
+.elargisseurs-family-card { min-height: 286px; }
+.elargisseurs-family-card .app-choice-card__description { min-height: 2.9em; }
+.elargisseur-fixed-characteristics {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--app-border);
+    border-radius: 5px;
+    background: var(--app-surface-muted);
+}
+.elargisseur-result-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--app-border);
+    color: var(--app-text-muted);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+.elargisseur-result-price strong { color: var(--ermas-blue); font-size: 1.05rem; }
+.elargisseur-result-price .elargisseur-consult { color: var(--ermas-red); }
+.elargisseur-price-note {
+    margin: 4px 0 0;
+    color: var(--app-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
 @media (min-width: 621px) {
     .home-primary-grid .nav-card__icon--image { width:100%; height:116px; border:0; background:transparent; }
 }
@@ -2181,6 +2212,10 @@ html:has(dialog[open]) {
 .manipro-prices [data-net-price][hidden], .manipro-prices [data-net-price].hidden { display:none !important; }
 @media (max-width: 620px) { .manipro-layout {grid-template-columns:1fr;} }
 @media (max-width: 430px) { .app-page-actions { flex-wrap:wrap; } }
+@media (max-width: 620px) {
+    .elargisseurs-family-card { min-height: 250px; padding: 18px; }
+    .elargisseurs-family-card .app-choice-card__description { min-height: 0; }
+}
 
 .product-options {
     margin-top: 22px;

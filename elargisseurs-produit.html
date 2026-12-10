@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERMAS - Élargisseur de voie</title>
+    <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+    <link rel="shortcut icon" href="assets/brand/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/app-ermas.css">
+    <script type="module" src="./js/logout.js"></script><script type="module" src="./js/home-navigation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="elargisseur-product-view" class="hidden app-shell catalog-page elargisseur-product-page">
+        <header class="app-header"><div class="app-container app-header__inner"><a class="app-logo-link" href="https://www.ermas.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site ERMAS"><img class="app-logo" src="assets/brand/ermas-logo.png" alt=""></a><button type="button" class="app-logout-button" data-global-logout>Se déconnecter</button></div></header>
+        <main class="catalog-page__body"><div class="app-container"><section class="app-page-panel" aria-labelledby="elargisseur-title">
+            <div class="app-page-header"><div><p class="app-page-eyebrow">Élargisseurs de voie</p><h1 id="elargisseur-title" class="app-page-title"></h1><p id="elargisseur-description" class="app-page-subtitle"></p><p id="elargisseur-thickness" class="app-technical-meta"></p></div><div class="app-page-actions"><button id="elargisseur-back" type="button" class="app-back-button">Retour</button></div></div>
+            <div class="repair-service-layout">
+                <figure class="repair-service-media"><img id="elargisseur-image" class="repair-service-image" alt="" loading="lazy"></figure>
+                <div class="repair-service-selection">
+                    <p id="elargisseur-status" class="app-notice hidden" role="status" hidden></p>
+                    <dl id="elargisseur-fixed-characteristics" class="repair-result-card__parameters elargisseur-fixed-characteristics" hidden></dl>
+                    <form id="elargisseur-form" class="repair-service-form"></form>
+                    <div id="elargisseur-result" aria-live="polite" hidden></div>
+                    <p class="elargisseur-price-note">Tarifs indicatifs hors taxes. Nous consulter pour toute autre dimension.</p>
+                </div>
+            </div>
+        </section></div></main>
+        <footer class="app-footer"><div class="app-container app-footer__inner"><p>&copy; 2026 ERMAS - Tous droits réservés.</p><nav class="app-footer__links" aria-label="Informations juridiques"><a href="https://www.ermas.fr/mentions-legales" target="_blank" rel="noopener noreferrer">Mentions légales</a><span aria-hidden="true">|</span><a href="https://www.ermas.fr/politique-confidentialite" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></nav></div></footer>
+    </div>
+    <script type="module">
+        import { getSupabaseClient } from './js/supabase-client.js';
+        import { AUTHORIZATION_STATES, requireAuthorizedUser } from './js/auth-guard.js';
+        import { getElargisseurFamily, loadElargisseursCatalog } from './js/elargisseurs-catalog.js';
+        import { initializeElargisseurPage, showElargisseursCatalogUnavailable } from './js/elargisseurs-page.js';
+
+        const client = getSupabaseClient();
+        const view = document.getElementById('elargisseur-product-view');
+        let pageAuthorized = false;
+
+        async function initPage() {
+            const context = await requireAuthorizedUser({ client });
+            if (context.state !== AUTHORIZATION_STATES.AUTHORIZED) { window.location.href = 'index.html'; return; }
+            const family = new URLSearchParams(window.location.search).get('famille');
+            if (!getElargisseurFamily(family)) { window.location.href = 'elargisseurs.html'; return; }
+            pageAuthorized = true;
+            view.classList.remove('hidden');
+            try {
+                await loadElargisseursCatalog();
+                if (!initializeElargisseurPage(family)) window.location.href = 'elargisseurs.html';
+            } catch {
+                showElargisseursCatalogUnavailable(family);
+            }
+            document.querySelectorAll('[data-protected-route]').forEach((button) => button.addEventListener('click', () => { if (pageAuthorized) window.location.href = button.dataset.protectedRoute; }));
+        }
+
+        initPage().catch(() => { pageAuthorized = false; window.location.href = 'index.html'; });
+    </script>
+</body>
+</html>

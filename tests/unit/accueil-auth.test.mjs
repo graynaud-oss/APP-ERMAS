@@ -17,6 +17,7 @@ const redesignedPages = [
     'jumelages-pieces-evo.html',
     'jumelages-pieces-360.html',
     'reparations-modifications.html',
+    'elargisseurs.html',
     'reparations-famille.html',
     'reparations-prestation.html'
 ];
@@ -77,8 +78,8 @@ test('accueil charge localement les fondations visuelles et les actifs officiels
     assert.doesNotMatch(source, /fonts\.googleapis\.com/);
 });
 
-test('accueil distingue cinq cartes métier et trois accès secondaires', () => {
-    assert.equal(source.match(/class="nav-card"/g)?.length, 5);
+test('accueil distingue six cartes métier et trois accès secondaires', () => {
+    assert.equal(source.match(/class="nav-card"/g)?.length, 6);
     assert.equal(source.match(/class="nav-card nav-card--secondary"/g)?.length, 3);
     assert.ok(source.includes('class="home-primary-grid"'));
     assert.ok(source.includes('class="home-secondary-grid"'));
@@ -86,7 +87,7 @@ test('accueil distingue cinq cartes métier et trois accès secondaires', () => 
     assert.ok(source.includes('class="app-footer"'));
 });
 
-test('les cinq cartes métier utilisent leurs PNG dans le conteneur historique', () => {
+test('les six cartes illustrées utilisent leurs PNG produits définitifs', () => {
     for (const [asset, alt] of [['peinture.png', 'Jantes'], ['evo.png', 'Jumelages']]) {
         assert.match(source, new RegExp(`<span class="nav-card__icon nav-card__icon--image" aria-hidden="true"><img src="\\./assets/product-images/${asset.replace('.', '\\.') }" alt="${alt}" loading="lazy"></span>`));
     }
@@ -94,7 +95,8 @@ test('les cinq cartes métier utilisent leurs PNG dans le conteneur historique',
         assert.match(source, new RegExp(`<span class="nav-card__icon nav-card__icon--image nav-card__product-media"><img src="\\./assets/product-images/${asset.replace('.', '\\.') }" alt="${alt}" loading="lazy"></span>`));
     }
     assert.doesNotMatch(source, /assets\/home-icons\//);
-    assert.equal(source.match(/assets\/product-images\//g)?.length, 5);
+    assert.equal(source.match(/assets\/product-images\//g)?.length, 6);
+    assert.match(source, /data-protected-route="elargisseurs\.html"[\s\S]*?assets\/product-images\/ELARGISSEURS\.png[\s\S]*?ÉLARGISSEURS DE VOIE/);
     assert.doesNotMatch(source, /assets\/manipro\/manipro\.gif/);
 });
 
@@ -103,6 +105,7 @@ test('les routes métier prévues sont préparées sans navigation anticipée', 
         'jantes.html',
         'jumelages.html',
         'roues-etroites.html',
+        'elargisseurs.html',
         'reparations-modifications.html',
         'documents.html',
         'contact.html',
@@ -111,7 +114,7 @@ test('les routes métier prévues sont préparées sans navigation anticipée', 
         assert.ok(source.includes(`data-protected-route="${route}"`), `route manquante : ${route}`);
     }
 
-    assert.equal(source.match(/data-protected-route=/g)?.length, 8);
+    assert.equal(source.match(/data-protected-route=/g)?.length, 9);
 });
 
 test('accueil ne contient aucune logique de profil, remise ou enrôlement', () => {

@@ -1,0 +1,24 @@
+FAMILLE,IMPLANTATION,EPAISSEUR_MIN_MM,EPAISSEUR_MAX_MM,REFERENCE,PRIX_HT_EUR
+JVA,"Jusqu'à 620 mm (voie 28"")",24,62,AEJV6228,224
+JVA,"De 630 à 860 mm (voie 30"" à 38"")",24,62,AEJV6230,277
+JVA,Plus de 860 mm,24,62,AEJV6238,355
+JVB,"Jusqu'à 620 mm (voie 28"")",80,250,AEJV25028,407
+JVB,"De 630 à 860 mm (voie 30"" à 38"")",80,250,AEJV25030,536
+JVB,Plus de 860 mm,80,250,AEJV25038,569
+SVA,"8 trous Ø 203,2 mm / 8 trous Ø 275 mm",30,30,SVA130,470
+SVA,"8 trous Ø 203,2 mm / 8 trous Ø 275 mm",40,40,SVA140,561
+SVA,"8 trous Ø 203,2 mm / 8 trous Ø 275 mm",50,50,SVA150,652
+SVA,"8 trous Ø 405 mm / 10 trous Ø 335 mm",30,30,SVA230,510
+SVA,"8 trous Ø 405 mm / 10 trous Ø 335 mm",40,40,SVA240,601
+SVA,"8 trous Ø 405 mm / 10 trous Ø 335 mm",50,50,SVA250,692
+SVB,"10 trous Ø 335 mm",50,50,SVB50,943
+SVB,"10 trous Ø 335 mm",70,70,SVB70,1089
+MV,"8 trous Ø 203,2 mm / 8 trous Ø 275 mm",100,200,AEMV2033,1145
+MV,"8 trous Ø 203,2 mm / 8 trous Ø 275 mm",201,300,AEMV3033,1226
+MV,"8 trous Ø 203,2 mm / 8 trous Ø 275 mm",301,400,AEMV4033,1304
+MV,"8 trous Ø 405 mm / 10 trous Ø 335 mm",100,200,AEMV2040,1298
+MV,"8 trous Ø 405 mm / 10 trous Ø 335 mm",201,300,AEMV3040,1358
+MV,"8 trous Ø 405 mm / 10 trous Ø 335 mm",301,400,AEMV4040,1416
+MV,"12 trous Ø 425 mm / 12 trous Ø 500 mm",100,200,AEMV2050,1449
+MV,"12 trous Ø 425 mm / 12 trous Ø 500 mm",201,300,AEMV3050,1489
+MV,"12 trous Ø 425 mm / 12 trous Ø 500 mm",301,400,AEMV4050,1526
