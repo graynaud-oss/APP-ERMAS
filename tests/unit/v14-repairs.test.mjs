@@ -174,8 +174,8 @@ test('le lien Documents reste en bas des pages principale et famille', () => {
     assert.match(familyPage, /data-protected-route="documents\.html" class="app-resource-link"/);
 });
 
-test('les sept visuels extraits sont secondaires, fluides et sans interaction', () => {
-    assert.equal(REPAIR_SERVICES.filter(({ image }) => image).length, 7);
+test('les huit visuels extraits sont secondaires, fluides et sans interaction', () => {
+    assert.equal(REPAIR_SERVICES.filter(({ image }) => image).length, 8);
     assert.ok(REPAIR_SERVICES.filter(({ image }) => image).every(({ image }) => image.endsWith('.png')));
     assert.doesNotMatch(catalog, /assets\/reparations\/[^'"\s]+\.jpg/i);
     assert.match(css, /\.repair-service-image\s*\{[\s\S]*?width:\s*100%;[\s\S]*?max-width:\s*100%;[\s\S]*?height:\s*auto;/);
@@ -269,8 +269,8 @@ test('un seul Accueil est produit par le mécanisme global sur chaque page', () 
     assert.ok(homeNavigation.includes("link.dataset.homeLink = 'true'"));
 });
 
-test('le perçage reste sans illustration et sans espace média forcé', () => {
-    assert.equal(getRepairService('percage').image, undefined);
+test('le perçage utilise son illustration sans supprimer le comportement média fermé', () => {
+    assert.equal(getRepairService('percage').image, 'assets/product-images/repair-percage.png');
     assert.ok(pageModule.includes('media.hidden = true'));
     assert.match(css, /\.repair-service-media\[hidden\][\s\S]*?display:\s*none/);
 });

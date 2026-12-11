@@ -88,7 +88,7 @@ test('accueil distingue six cartes métier et trois accès secondaires', () => {
 });
 
 test('les six cartes illustrées utilisent leurs PNG produits définitifs', () => {
-    for (const [asset, alt] of [['peinture.png', 'Jantes'], ['evo.png', 'Jumelages']]) {
+    for (const [asset, alt] of [['new-jante.png', 'Jantes'], ['new-evo.png', 'Jumelages']]) {
         assert.match(source, new RegExp(`<span class="nav-card__icon nav-card__icon--image" aria-hidden="true"><img src="\\./assets/product-images/${asset.replace('.', '\\.') }" alt="${alt}" loading="lazy"></span>`));
     }
     for (const [asset, alt] of [['ar-eco.png', 'Roues étroites'], ['manipro-hero.png', 'MANIPRO'], ['deplacement-voile-2.png', 'Réparations et modifications']]) {
