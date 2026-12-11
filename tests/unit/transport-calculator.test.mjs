@@ -16,6 +16,7 @@ import {
     parseTransportPricesCsv,
     parseWheelWeightsCsv
 } from '../../js/transport-estimator.js';
+import { applyTransportLoadState, applyTransportMessage } from '../../js/transport-page.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [page, controller, styles] = await Promise.all([
@@ -161,4 +162,59 @@ test('la sécurité, le rendu DOM sûr et le responsive restent explicites', () 
     assert.doesNotMatch(controller, /innerHTML|insertAdjacentHTML|eval\(/);
     assert.match(styles, /\.transport-calculator/);
     assert.match(styles, /@media \(max-width:620px\)/);
+});
+
+test('les états chargement, succès, erreur et nouvelle tentative sont exclusifs', () => {
+    const elements = {
+        loading: { hidden: true },
+        loadError: { hidden: true },
+        calculator: { hidden: true }
+    };
+    applyTransportLoadState(elements, 'loading');
+    assert.deepEqual(elements, {
+        loading: { hidden: false },
+        loadError: { hidden: true },
+        calculator: { hidden: true }
+    });
+    applyTransportLoadState(elements, 'success');
+    assert.deepEqual(elements, {
+        loading: { hidden: true },
+        loadError: { hidden: true },
+        calculator: { hidden: false }
+    });
+    applyTransportLoadState(elements, 'error');
+    assert.deepEqual(elements, {
+        loading: { hidden: true },
+        loadError: { hidden: false },
+        calculator: { hidden: true }
+    });
+    applyTransportLoadState(elements, 'loading');
+    assert.deepEqual(elements, {
+        loading: { hidden: false },
+        loadError: { hidden: true },
+        calculator: { hidden: true }
+    });
+    applyTransportLoadState(elements, 'success');
+    assert.deepEqual(elements, {
+        loading: { hidden: true },
+        loadError: { hidden: true },
+        calculator: { hidden: false }
+    });
+});
+
+test('un message de validation vide est réellement masqué et une erreur réelle apparaît', () => {
+    const message = { textContent: '', hidden: false };
+    applyTransportMessage(message);
+    assert.deepEqual(message, { textContent: '', hidden: true });
+    applyTransportMessage(message, 'La quantité doit être un nombre entier strictement positif.');
+    assert.deepEqual(message, { textContent: 'La quantité doit être un nombre entier strictement positif.', hidden: false });
+    applyTransportMessage(message, '');
+    assert.deepEqual(message, { textContent: '', hidden: true });
+});
+
+test('les cinq conteneurs d’état hidden sont neutralisés par une règle CSS ciblée', () => {
+    for (const id of ['transport-loading', 'transport-load-error', 'transport-calculator', 'transport-estimate-error', 'transport-result']) {
+        assert.match(styles, new RegExp(`#${id}\\[hidden\\]`));
+    }
+    assert.match(styles, /#transport-result\[hidden\][^{]*\{\s*display\s*:\s*none\s*!important\s*;/s);
 });

@@ -22,6 +22,17 @@ const appendOption = (select, value, label) => {
     select.append(option);
 };
 
+export function applyTransportLoadState({ loading, loadError, calculator }, state) {
+    loading.hidden = state !== 'loading';
+    loadError.hidden = state !== 'error';
+    calculator.hidden = state !== 'success';
+}
+
+export function applyTransportMessage(element, message = '') {
+    element.textContent = message;
+    element.hidden = !message;
+}
+
 export function initializeTransportPage({ loadData = loadTransportData } = {}) {
     const loading = document.getElementById('transport-loading');
     const loadError = document.getElementById('transport-load-error');
@@ -44,8 +55,7 @@ export function initializeTransportPage({ loadData = loadTransportData } = {}) {
     }
 
     function setEstimateError(message = '') {
-        estimateError.textContent = message;
-        estimateError.hidden = !message;
+        applyTransportMessage(estimateError, message);
     }
 
     function groupValues(groupElement) {
@@ -169,22 +179,17 @@ export function initializeTransportPage({ loadData = loadTransportData } = {}) {
         data.departments.forEach(({ label }) => appendOption(departmentSelect, label, label));
         groups.splice(0).forEach((group) => group.remove());
         addGroup();
-        calculator.hidden = false;
-        loading.hidden = true;
-        loadError.hidden = true;
+        applyTransportLoadState({ loading, loadError, calculator }, 'success');
     }
 
     async function load() {
-        calculator.hidden = true;
-        loadError.hidden = true;
-        loading.hidden = false;
+        applyTransportLoadState({ loading, loadError, calculator }, 'loading');
         hideResult();
         setEstimateError();
         try {
             populateCalculator(await loadData());
         } catch {
-            loading.hidden = true;
-            loadError.hidden = false;
+            applyTransportLoadState({ loading, loadError, calculator }, 'error');
         }
     }
 

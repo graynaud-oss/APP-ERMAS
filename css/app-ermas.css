@@ -1227,6 +1227,11 @@ html:has(dialog[open]) {
 
 .transport-calculator,
 .transport-groups { display:grid; gap:16px; }
+#transport-loading[hidden],
+#transport-load-error[hidden],
+#transport-calculator[hidden],
+#transport-estimate-error[hidden],
+#transport-result[hidden] { display:none !important; }
 .transport-field { display:grid; gap:6px; }
 .transport-field--department { max-width:440px; }
 .transport-field__label { color:var(--app-text); font-size:.75rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
