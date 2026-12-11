@@ -28,7 +28,7 @@ const [home, menu, familyPage, page, jantes, catalog, menuModule, familyModule, 
 
 const headers = ['FAMILLE','PRESTATION','VARIANTE','TRANCHE_DIAMETRE','EPAISSEUR','LARGEUR_MODIFICATION','TYPE_PERCAGE','NOMBRE_TROUS','PRIX'];
 const expectedCounts = { 'refection-centre-voile-nu':14, 'refection-centre-voile-soude':14, percage:8, 'renfort-jante':20, 'semelle-fond-jante':5, 'elargissement-jante':20, 'retrecissement-jante':5, 'deplacement-voile':5 };
-const familyLabel = (familyId) => REPAIR_FAMILIES.find(({ id }) => id === familyId).label;
+const familyCsvLabel = (familyId) => REPAIR_FAMILIES.find(({ id }) => id === familyId).csvLabel;
 const quoteCsv = (value) => /[",\n]/.test(String(value)) ? `"${String(value).replaceAll('"', '""')}"` : String(value);
 
 function buildCatalogCsv(priceForIndex = (index) => 1000 + index) {
@@ -41,7 +41,7 @@ function buildCatalogCsv(priceForIndex = (index) => 1000 + index) {
             const labels = Object.fromEntries(service.selectors.map((selector, index) => [selector.key, index === 0 ? firstOption.label : secondOption.label]));
             const drillingValue = service.id === 'percage' ? secondOption.value : '';
             rows.push([
-                familyLabel(service.family), service.label,
+                familyCsvLabel(service.family), service.label,
                 labels.support ?? labels.reinforcement ?? '', labels.diameter ?? '', labels.thickness ?? '', labels.width ?? '', labels.drilling ?? '',
                 /^\d+$/.test(drillingValue) ? drillingValue : '', priceForIndex(rows.length)
             ]);
@@ -63,6 +63,12 @@ test('les prestations sont regroupées dans quatre familles fermées', () => {
     assert.deepEqual(REPAIR_FAMILIES.map(({ id }) => id), ['centres-percage', 'renforcement', 'largeur', 'deplacement']);
     assert.deepEqual(REPAIR_FAMILIES.map(({ id }) => getRepairServicesByFamily(id).length), [3,2,2,1]);
     assert.equal(getRepairFamily('inconnue'), null);
+});
+
+test('les libellés visuels pluriels restent découplés des familles historiques du CSV', () => {
+    assert.deepEqual(REPAIR_FAMILIES.map(({ label }) => label), ['Centres et perçages', 'Renforcements', 'Modifications de largeur', 'Déplacement de voile']);
+    assert.deepEqual(REPAIR_FAMILIES.map(({ csvLabel }) => csvLabel), ['Centres & perçage', 'Renforcement', 'Modification de largeur', 'Déplacement de voile']);
+    assert.equal(parseRepairsCatalogCsv(fixtureCsv).length, 91);
 });
 
 test('le CSV validé contient exactement les 91 combinaisons des huit prestations', () => {

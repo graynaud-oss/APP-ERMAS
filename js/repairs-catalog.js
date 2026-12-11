@@ -3,10 +3,10 @@ export const REPAIRS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1
 const CSV_HEADERS = Object.freeze(['FAMILLE', 'PRESTATION', 'VARIANTE', 'TRANCHE_DIAMETRE', 'EPAISSEUR', 'LARGEUR_MODIFICATION', 'TYPE_PERCAGE', 'NOMBRE_TROUS', 'PRIX']);
 
 export const REPAIR_FAMILIES = Object.freeze([
-    { id: 'centres-percage', label: 'Centres et perçages', description: 'Réfections de centre et opérations de perçage.', image: 'assets/product-images/repair-centres-percages.png', imageAlt: 'Centres et perçages' },
-    { id: 'renforcement', label: 'Renforcements', description: 'Renforts et semelles pour jantes agricoles.', image: 'assets/product-images/repair-renforcements.png', imageAlt: 'Renforcements' },
-    { id: 'largeur', label: 'Modifications de largeur', description: 'Élargissement ou rétrécissement de jante.', image: 'assets/product-images/repair-modifications-largeur.png', imageAlt: 'Modifications de largeur' },
-    { id: 'deplacement', label: 'Déplacement de voile', description: 'Déplacement de voile embouti soudé.', image: 'assets/product-images/repair-deplacement-voile.png', imageAlt: 'Déplacement de voile' }
+    { id: 'centres-percage', label: 'Centres et perçages', csvLabel: 'Centres & perçage', description: 'Réfections de centre et opérations de perçage.', image: 'assets/product-images/repair-centres-percages.png', imageAlt: 'Centres et perçages' },
+    { id: 'renforcement', label: 'Renforcements', csvLabel: 'Renforcement', description: 'Renforts et semelles pour jantes agricoles.', image: 'assets/product-images/repair-renforcements.png', imageAlt: 'Renforcements' },
+    { id: 'largeur', label: 'Modifications de largeur', csvLabel: 'Modification de largeur', description: 'Élargissement ou rétrécissement de jante.', image: 'assets/product-images/repair-modifications-largeur.png', imageAlt: 'Modifications de largeur' },
+    { id: 'deplacement', label: 'Déplacement de voile', csvLabel: 'Déplacement de voile', description: 'Déplacement de voile embouti soudé.', image: 'assets/product-images/repair-deplacement-voile.png', imageAlt: 'Déplacement de voile' }
 ]);
 
 const CENTER_DIAMETERS = Object.freeze([
@@ -92,7 +92,7 @@ function rowToPriceEntry(record) {
     const service = SERVICES.find(({ label }) => label === record.PRESTATION);
     if (!service) throw new Error(`Prestation inconnue : ${record.PRESTATION}`);
     const family = REPAIR_FAMILIES.find(({ id }) => id === service.family);
-    if (record.FAMILLE !== family.label) throw new Error(`Famille incohérente pour ${service.label}.`);
+    if (record.FAMILLE !== family.csvLabel) throw new Error(`Famille incohérente pour ${service.label}.`);
     const selection = {};
     for (const selector of service.selectors) {
         const column = selector.key === 'diameter' ? 'TRANCHE_DIAMETRE'
