@@ -276,7 +276,7 @@ test('un seul Accueil est produit par le mécanisme global sur chaque page', () 
 });
 
 test('le perçage utilise son illustration sans supprimer le comportement média fermé', () => {
-    assert.equal(getRepairService('percage').image, 'assets/product-images/repair-percage.png');
+    assert.equal(getRepairService('percage').image, 'assets/product-images/repair-percage-v2.png');
     assert.ok(pageModule.includes('media.hidden = true'));
     assert.match(css, /\.repair-service-media\[hidden\][\s\S]*?display:\s*none/);
 });

@@ -33,7 +33,7 @@ const assets = [
     'repair-modifications-largeur.png',
     'repair-deplacement-voile.png',
     'repair-centre-voile-nu.png',
-    'repair-percage.png',
+    'repair-percage-v2.png',
     'repair-service-centre-voile-nu.png',
     'repair-service-centre-voile-soude.png',
     'repair-service-renfort-jante.png',
@@ -85,7 +85,7 @@ test('les trois prestations Centres et perçages utilisent leurs visuels sans ch
     for (const [id, asset, alt] of [
         ['refection-centre-voile-nu', 'repair-centre-voile-nu.png', 'Réfection de centre de voile nu'],
         ['refection-centre-voile-soude', 'repair-centres-percages.png', 'Réfection de centre sur jante à voile soudé'],
-        ['percage', 'repair-percage.png', 'Perçage']
+        ['percage', 'repair-percage-v2.png', 'Perçage']
     ]) {
         assert.match(repairsCatalog, new RegExp(`id: '${id}'[^\\n]+menuImage: 'assets/product-images/${asset.replace('.', '\\.')}'[^\\n]+menuImageAlt: '${alt}'`));
     }
@@ -99,7 +99,7 @@ test('les huit fiches tarifaires utilisent exactement leurs visuels dédiés', (
     for (const [id, asset] of [
         ['refection-centre-voile-nu', 'repair-service-centre-voile-nu.png'],
         ['refection-centre-voile-soude', 'repair-service-centre-voile-soude.png'],
-        ['percage', 'repair-percage.png'],
+        ['percage', 'repair-percage-v2.png'],
         ['renfort-jante', 'repair-service-renfort-jante.png'],
         ['semelle-fond-jante', 'repair-service-semelle-fond-jante.png'],
         ['elargissement-jante', 'repair-service-elargissement-jante.png'],
@@ -109,6 +109,12 @@ test('les huit fiches tarifaires utilisent exactement leurs visuels dédiés', (
         assert.match(repairsCatalog, new RegExp(`id: '${id}'[^\\n]+image: 'assets/product-images/${asset.replace('.', '\\.')}'`));
     }
     assert.doesNotMatch(repairsCatalog, /image: 'assets\/reparations\//);
+});
+
+test('le visuel Perçage utilise un chemin versionné distinct du cache historique', () => {
+    const service = repairsCatalog.match(/\{ id: 'percage'[^\n]+\}/)?.[0] ?? '';
+    assert.equal(service.match(/repair-percage-v2\.png/g)?.length, 2);
+    assert.doesNotMatch(service, /repair-percage\.png/);
 });
 
 test('les quatre gammes Jumelages utilisent les visuels demandés', () => {
