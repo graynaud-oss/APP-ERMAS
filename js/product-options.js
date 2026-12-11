@@ -7,7 +7,7 @@ export const PRODUCT_OPTION_FAMILIES = Object.freeze({
 export const PRODUCT_OPTION_PRICES = Object.freeze({
     HLE_15: 364,
     HLE_20: 457,
-    TELEINFLATION: 83.5,
+    TELEINFLATION: 83,
     RIM_STRIPE: 234
 });
 

@@ -28,7 +28,7 @@ test('les quatre tarifs BRUT sont centralisés avec les valeurs validées', () =
     assert.deepEqual(PRODUCT_OPTION_PRICES, {
         HLE_15: 364,
         HLE_20: 457,
-        TELEINFLATION: 83.5,
+        TELEINFLATION: 83,
         RIM_STRIPE: 234
     });
 });
@@ -60,7 +60,7 @@ test('zéro résultat ne produit aucun bloc Options', () => {
 test('la remise 10 % produit les quatre montants NET attendus', () => {
     assert.equal(formatOptionPrice(calculateOptionNetPrice(364, 10)), '327.60 €');
     assert.equal(formatOptionPrice(calculateOptionNetPrice(457, 10)), '411.30 €');
-    assert.equal(formatOptionPrice(calculateOptionNetPrice(83.5, 10)), '75.15 €');
+    assert.equal(formatOptionPrice(calculateOptionNetPrice(83, 10)), '74.70 €');
     assert.equal(formatOptionPrice(calculateOptionNetPrice(234, 10)), '210.60 €');
 });
 
