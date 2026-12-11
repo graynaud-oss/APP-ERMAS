@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERMAS - Estimation des frais de transport aller-retour</title>
+    <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+    <link rel="shortcut icon" href="assets/brand/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/app-ermas.css">
+    <script type="module" src="./js/logout.js"></script><script type="module" src="./js/home-navigation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="transport-estimation-view" class="hidden app-shell catalog-page">
+        <header class="app-header"><div class="app-container app-header__inner"><a class="app-logo-link" href="https://www.ermas.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site ERMAS"><img class="app-logo" src="assets/brand/ermas-logo.png" alt=""></a><button type="button" class="app-logout-button" data-global-logout>Se déconnecter</button></div></header>
+        <main class="catalog-page__body"><div class="app-container"><section class="app-page-panel" aria-labelledby="transport-estimation-title">
+            <div class="app-page-header"><div><p class="app-page-eyebrow">Services techniques</p><h1 id="transport-estimation-title" class="app-page-title">Estimation des frais de transport aller-retour</h1><p class="app-page-subtitle">ERMAS peut organiser l'enlèvement de vos jantes et leur retour après intervention.<br><br>Sélectionnez votre département et les dimensions à transporter pour obtenir une estimation aller-retour.</p></div><div class="app-page-actions"><button type="button" data-protected-route="reparations-modifications.html" class="app-back-button">Retour</button></div></div>
+            <p id="transport-loading" class="app-notice" role="status">Chargement des données de transport…</p>
+            <div id="transport-load-error" class="app-notice" role="alert" hidden><div><strong>Données temporairement indisponibles.</strong><br>Impossible de charger les tarifs ou les poids des jantes.</div><button id="transport-retry" type="button" class="app-secondary-button">Réessayer</button></div>
+            <section id="transport-calculator" class="transport-calculator" aria-label="Calculateur de frais de transport" hidden>
+                <label class="transport-field transport-field--department"><span class="transport-field__label">Département de départ</span><select id="transport-department" class="transport-field__control"><option value="">Sélectionnez un département</option></select></label>
+                <div id="transport-groups" class="transport-groups"></div>
+                <button id="transport-add-group" type="button" class="app-secondary-button">+ Ajouter une autre dimension</button>
+                <p id="transport-estimate-error" class="app-notice" role="alert" hidden></p>
+                <div id="transport-result" aria-live="polite" hidden></div>
+            </section>
+        </section></div></main>
+        <footer class="app-footer"><div class="app-container app-footer__inner"><p>&copy; 2026 ERMAS - Tous droits réservés.</p><nav class="app-footer__links" aria-label="Informations juridiques"><a href="https://www.ermas.fr/mentions-legales" target="_blank" rel="noopener noreferrer">Mentions légales</a><span aria-hidden="true">|</span><a href="https://www.ermas.fr/politique-confidentialite" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></nav></div></footer>
+    </div>
+    <script type="module">
+        import { getSupabaseClient } from './js/supabase-client.js';
+        import { AUTHORIZATION_STATES, requireAuthorizedUser } from './js/auth-guard.js';
+        import { initializeTransportPage } from './js/transport-page.js';
+
+        const client = getSupabaseClient();
+        const view = document.getElementById('transport-estimation-view');
+        let pageAuthorized = false;
+
+        async function initPage() {
+            const context = await requireAuthorizedUser({ client });
+            if (context.state !== AUTHORIZATION_STATES.AUTHORIZED) { window.location.href = 'index.html'; return; }
+            pageAuthorized = true;
+            document.querySelectorAll('[data-protected-route]').forEach((button) => button.addEventListener('click', () => { if (pageAuthorized) window.location.href = button.dataset.protectedRoute; }));
+            view.classList.remove('hidden');
+            initializeTransportPage();
+        }
+
+        initPage().catch(() => { pageAuthorized = false; window.location.href = 'index.html'; });
+    </script>
+</body>
+</html>

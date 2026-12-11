@@ -284,9 +284,10 @@ test('le perçage utilise son illustration sans supprimer le comportement média
 test('l’information Transport est présente uniquement sur la page d’entrée', () => {
     assert.match(menu, /class="app-notice"[\s\S]*?<strong>Transport des jantes<\/strong>/);
     assert.ok(menu.includes('ERMAS peut organiser le transport de vos jantes pour leur prise en charge et leur retour après intervention.'));
-    assert.ok(menu.includes("afin d'obtenir un chiffrage adapté."));
+    assert.ok(menu.includes('pour obtenir une estimation adaptée.'));
     assert.ok(menu.includes("Vous pouvez également organiser vous-même l'expédition et le retour de vos jantes."));
-    assert.match(menu, /<a href="contact\.html">contactez-nous<\/a>/);
+    assert.match(menu, /<a href="estimation-transport\.html">consultez notre estimateur de frais de transport aller-retour<\/a>/);
+    assert.doesNotMatch(menu, /<a href="contact\.html">contactez-nous<\/a>/);
     assert.doesNotMatch(familyPage, /Transport des jantes|organiser le transport de vos jantes/);
     assert.doesNotMatch(page, /Transport des jantes|organiser le transport de vos jantes/);
 });
